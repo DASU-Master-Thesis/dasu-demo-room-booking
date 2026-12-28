@@ -3,6 +3,12 @@
 
   <div class="controls">
     <app-day-picker class="day" [min]="today()" [(day)]="day" />
+    <button matButton="filled" [disabled]="!hasFreeTime()" (click)="openBookingDialog(room)">
+      Book room
+    </button>
+    @if (!hasFreeTime()) {
+      <p class="hint">There is no free time left on this day.</p>
+    }
   </div>
 
   <section>

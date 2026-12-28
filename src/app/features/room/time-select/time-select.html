@@ -1,0 +1,9 @@
+<mat-form-field class="field" subscriptSizing="dynamic">
+  <mat-label>{{ label() }}</mat-label>
+  <mat-select [formField]="field()">
+    @for (time of times(); track time) {
+      <mat-option [value]="time">{{ formatTime(time) }}</mat-option>
+    }
+  </mat-select>
+  <mat-error>{{ field()().errors()[0]?.message }}</mat-error>
+</mat-form-field>
