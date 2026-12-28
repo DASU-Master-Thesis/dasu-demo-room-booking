@@ -1,0 +1,7 @@
+<app-page-header heading="Rooms" />
+
+<ul>
+  @for (room of rooms(); track room.id) {
+    <li><app-room-card [room]="room" /></li>
+  }
+</ul>
