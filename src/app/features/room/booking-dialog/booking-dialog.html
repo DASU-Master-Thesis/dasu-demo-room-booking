@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>Book room</h2>
+<form [formRoot]="bookingForm">
+  <mat-dialog-content>
+    <dl class="details">
+      <dt>Room</dt>
+      <dd>{{ roomName }}</dd>
+      <dt>Day</dt>
+      <dd>{{ dayLabel }}</dd>
+    </dl>
+
+    <div class="fields">
+      <app-time-select
+        class="time"
+        label="Start time"
+        [times]="startTimes"
+        [field]="bookingForm.start"
+      />
+      <app-time-select class="time" label="End time" [times]="endTimes" [field]="bookingForm.end" />
+      <mat-form-field class="name" subscriptSizing="dynamic">
+        <mat-label>Your name</mat-label>
+        <input matInput autocomplete="name" [formField]="bookingForm.bookedBy" />
+        <mat-error>{{ bookingForm.bookedBy().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancel</button>
+    <button matButton="filled" type="submit">Book</button>
+  </mat-dialog-actions>
+</form>

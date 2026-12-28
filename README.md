@@ -1,59 +1,35 @@
-# DasuDemoRoomBooking
+# Room Booking
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A small app for booking meeting rooms in an office with 10 rooms on one floor. You can see the rooms, check when a room is free on a chosen day, and book it for a specific time.
 
-## Development server
+This is a demo app for DASU, a platform that measures how applications use a given design system. It is not meant for real-world use: there is no backend, and the example bookings and any new ones live in memory, so new bookings are lost when the page is refreshed.
 
-To start a local development server, run:
+It is built with Angular and Angular Material.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run it
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Then open <http://localhost:4200/>.
+
+## Test and build
 
 ```bash
-ng generate --help
+npm test
+npm run build
 ```
 
-## Building
+## Booking rules
 
-To build the project run:
+- Rooms can be booked between 08:00 and 18:00, in 30-minute steps.
+- A booking needs a start time, a later end time and a name.
+- A booking cannot start in the past.
+- A booking cannot overlap another one in the same room, but it can start exactly when another one ends.
 
-```bash
-ng build
-```
+## Code structure
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/features`: the rooms page (`rooms`) and the room page with its booking form (`room`).
+- `src/app/shared`: components, services, types, mock data and booking rules that are not tied to one feature.

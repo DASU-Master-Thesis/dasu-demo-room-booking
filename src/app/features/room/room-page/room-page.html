@@ -1,0 +1,21 @@
+@if (room(); as room) {
+  <app-page-header [heading]="room.name" backLink="/" backLabel="All rooms" />
+
+  <div class="controls">
+    <app-day-picker class="day" [min]="today()" [(day)]="day" />
+    <button matButton="filled" [disabled]="!hasFreeTime()" (click)="openBookingDialog(room)">
+      Book room
+    </button>
+    @if (!hasFreeTime()) {
+      <p class="hint">There is no free time left on this day.</p>
+    }
+  </div>
+
+  <section>
+    <h2 class="day-label" aria-live="polite">{{ dayLabel() }}</h2>
+    <app-schedule [blocks]="schedule()" [label]="'Schedule for ' + dayLabel()" />
+  </section>
+} @else {
+  <app-page-header heading="Room not found" backLink="/" backLabel="All rooms" />
+  <p>There is no room at this address. Choose one from the list of rooms.</p>
+}

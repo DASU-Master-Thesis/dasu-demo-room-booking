@@ -1,0 +1,32 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-medium);
+}
+
+:host(.booked) {
+  border-color: transparent;
+  background-color: var(--mat-sys-secondary-container);
+
+  @include mat.list-overrides(
+    (
+      list-item-label-text-color: var(--mat-sys-on-secondary-container),
+      list-item-supporting-text-color: var(--mat-sys-on-secondary-container),
+      list-item-leading-icon-color: var(--mat-sys-on-secondary-container),
+      list-item-hover-label-text-color: var(--mat-sys-on-secondary-container),
+    )
+  );
+}
+
+:host(.past) {
+  border-style: dashed;
+
+  @include mat.list-overrides(
+    (
+      list-item-label-text-color: var(--mat-sys-on-surface-variant),
+      list-item-hover-label-text-color: var(--mat-sys-on-surface-variant),
+    )
+  );
+}
