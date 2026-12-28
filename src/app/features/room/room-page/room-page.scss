@@ -1,0 +1,16 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.day {
+  flex: 1 1 16rem;
+  max-width: 22rem;
+}
+
+.day-label {
+  margin: 1.5rem 0 0.5rem;
+  font: var(--mat-sys-title-large);
+}

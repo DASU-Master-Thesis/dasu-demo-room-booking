@@ -1,0 +1,5 @@
+<mat-list class="blocks" role="list" [attr.aria-label]="label()">
+  @for (block of blocks(); track block.start) {
+    <app-schedule-item [block]="block" />
+  }
+</mat-list>
